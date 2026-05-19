@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人名片 - 智能展示助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .bio {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s ease;
+            padding-left: 12px;
+            border-radius: 8px;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item:hover {
+            background: #f8f9fa;
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-info a:hover {
+            color: #764ba2;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .card-footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn.wechat {
+            background: linear-gradient(135deg, #07c160, #10b981);
+            color: white;
+        }
+
+        .social-btn.github {
+            background: #333;
+            color: white;
+        }
+
+        .social-btn.email {
+            background: linear-gradient(135deg, #ea4335, #f5576c);
+            color: white;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bot-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bot-indicator::before {
+            content: '🤖';
+        }
+
+        .time-display {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .time-display::before {
+            content: '⏰';
+        }
+
+        .chat-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-header {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-header::before {
+            content: '💬';
+        }
+
+        .chat-messages {
+            height: 150px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            max-width: 85%;
+        }
+
+        .chat-message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-message.bot {
+            background: #f0f0f0;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #chat-input:focus {
+            border-color: #667eea;
+        }
+
+        #chat-send {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #chat-send:hover {
+            transform: translateY(-2px);
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+        }
+
+        .typing-indicator span {
+            width: 5px;
+            height: 5px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="time-display" id="time-display"></div>
+            <div class="bot-indicator">AI 智能名片</div>
+            <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20friendly%20young%20asian%20business%20person%20smiling%20confidently%20wearing%20modern%20attire%20neutral%20background%20high%20quality&image_size=square" 
+                 alt="个人头像" class="avatar">
+            <h1 class="name">张明</h1>
+            <p class="title">高级全栈工程师 | AI 技术爱好者</p>
+        </div>
+
+        <div class="card-body">
+            <div class="section">
+                <h3 class="section-title">个人简介</h3>
+                <p class="bio">
+                    热爱技术创新的全栈开发者，专注于 <span class="highlight">Web 开发</span> 和 <span class="highlight">AI 应用</span>。拥有 5+ 年行业经验，擅长将复杂技术转化为优雅的解决方案。
+                </p>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">联系方式</h3>
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span class="contact-info"><a href="mailto:zhangming@example.com">zhangming@example.com</a></span>
+                    </li>
+                    <li class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span class="contact-info">138-8888-8888</span>
+                    </li>
+                    <li class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span class="contact-info">北京市朝阳区</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">专业技能</h3>
+                <div class="skills-container">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">AI/ML</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Docker</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button class="social-btn wechat" title="微信">💬</button>
+            <button class="social-btn github" title="GitHub">🐙</button>
+            <button class="social-btn email" title="发送邮件">📧</button>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">智能助手</div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message bot">你好！我是你的智能名片助手，有什么可以帮助你的？</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="输入消息..." onkeyup="handleChatKeyPress(event)">
+                <button id="chat-send" onclick="sendChatMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🤖 个人名片智能体已启动');
+
+            const socialBtns = document.querySelectorAll('.social-btn');
+            socialBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const title = this.getAttribute('title');
+                    alert(`正在打开${title}...\n\n功能开发中，敬请期待！`);
+                });
+            });
+
+            updateTime();
+            setInterval(updateTime, 1000);
+        });
+
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const timeDisplay = document.getElementById('time-display');
+            if (timeDisplay) {
+                timeDisplay.textContent = timeStr;
+            }
+        }
+
+        function addChatMessage(text, isUser) {
+            const chatContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function showChatTyping() {
+            const chatContainer = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<span></span><span></span><span></span>';
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function hideChatTyping() {
+            const typingIndicator = document.querySelector('.typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function analyzeChatInput(input) {
+            input = input.trim().toLowerCase();
+
+            const responses = {
+                '你好': '你好！很高兴认识你！',
+                '嗨': '嗨！有什么可以帮到你？',
+                'hello': 'Hello! Nice to meet you!',
+                '时间': '当前时间是：' + new Date().toLocaleString('zh-CN'),
+                '现在几点': '当前时间是：' + new Date().toLocaleString('zh-CN'),
+                '你是谁': '我是你的智能名片助手，专门为你展示个人信息！',
+                '介绍一下': '我是张明的智能名片助手，可以帮你了解他的专业背景和技能。',
+                '技能': '张明擅长 JavaScript、TypeScript、React、Node.js、Python、AI/ML、AWS 和 Docker。',
+                '联系方式': '邮箱: zhangming@example.com\n电话: 138-8888-8888\n地址: 北京市朝阳区',
+                '谢谢': '不客气！很高兴能帮到你！',
+                'bye': '再见！祝你有美好的一天！',
+                'exit': '再见！欢迎下次再来！'
+            };
+
+            for (const [keyword, response] of Object.entries(responses)) {
+                if (input.includes(keyword)) {
+                    return response;
+                }
+            }
+
+            return `我收到了你的消息: "${input}"\n我可以帮你了解张明的信息，试试问"技能"或"联系方式"！`;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            addChatMessage(text, true);
+            input.value = '';
+
+            showChatTyping();
+
+            setTimeout(() => {
+                hideChatTyping();
+                const response = analyzeChatInput(text);
+                addChatMessage(response, false);
+            }, 800);
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+    </script>
+</body>
+</html>
